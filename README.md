@@ -1,6 +1,6 @@
 # Utils Mod
 
-A client-side Fabric utility mod for Minecraft 26.2. It combines a compass HUD with local waypoints,
+A client-side Fabric utility mod for Minecraft 26.4.x. It combines a compass HUD with local waypoints,
 inventory sorting, and an improved Bundle interface. Install it on the **client only**; vanilla and
 Fabric servers do not need this mod installed.
 
@@ -90,8 +90,8 @@ A config file is created at `config/compass-hud.json` on first run.
 
 ## Requirements and installation
 
-- Minecraft `26.2`
-- Fabric Loader `0.19.3` or newer
+- Minecraft `26.4` or `26.4.1`
+- Fabric Loader `0.20.1` or newer
 - Fabric API
 - Java 25-compatible Minecraft runtime
 

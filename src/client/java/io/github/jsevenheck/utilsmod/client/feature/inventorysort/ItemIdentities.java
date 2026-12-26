@@ -9,9 +9,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /** Converts real {@link ItemStack}s into the pure, Minecraft-independent {@link ItemIdentity} model. */
 final class ItemIdentities {
@@ -42,11 +42,12 @@ final class ItemIdentities {
         if (patch.isEmpty()) {
             return "";
         }
-        List<String> parts = patch.entrySet().stream()
-            .map(entry -> typeKey.apply(entry.getKey()) + "=" + entry.getValue().map(Object::toString).orElse("<removed>"))
-            .sorted()
-            .collect(Collectors.toList());
-        return String.join(";", parts);
+        DataComponentPatch.SplitResult split = patch.split();
+        Stream<String> added = split.added().stream()
+            .map(component -> typeKey.apply(component.type()) + "=" + component.value());
+        Stream<String> removed = split.removed().stream()
+            .map(type -> typeKey.apply(type) + "=<removed>");
+        return Stream.concat(added, removed).sorted().collect(Collectors.joining(";"));
     }
 
     private static String componentTypeKey(DataComponentType<?> type) {

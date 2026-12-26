@@ -2,11 +2,11 @@ package io.github.jsevenheck.utilsmod.client.feature.bundle;
 
 import io.github.jsevenheck.utilsmod.feature.InventoryOperationLock;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
@@ -80,12 +80,14 @@ public final class BundleScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         layout();
         drawPanel(graphics);
 
         BundleContents contents = currentContents();
-        List<ItemStack> items = contents == null ? List.of() : contents.itemCopyStream().toList();
+        List<ItemStack> items = contents == null ? List.of() : contents.itemCopies().toList();
         int pageCount = pageCount(items.size());
         page = Math.min(page, Math.max(0, pageCount - 1));
         int start = page * PAGE_SIZE;
@@ -133,9 +135,13 @@ public final class BundleScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() != 0 && event.button() != 1) {
+        if (!event.isLeftMouse() && !event.isRightMouse()) {
             return false;
         }
+        // Container clicks use their own button numbering, which differs from the raw mouse button ids.
+        int containerButton = event.isRightMouse()
+            ? AbstractContainerMenu.CONTAINER_CLICK_SECONDARY
+            : AbstractContainerMenu.CONTAINER_CLICK_PRIMARY;
         if (activeExecution != null) {
             return true;
         }
@@ -144,7 +150,7 @@ public final class BundleScreen extends Screen {
         int bundleEntry = hoveredBundleEntry(event.x(), event.y(), items.size());
         if (bundleEntry >= 0) {
             boolean quickMove = event.hasShiftDown();
-            boolean rightClick = event.button() == 1;
+            boolean rightClick = event.isRightMouse();
             int selectedIndex = page * PAGE_SIZE + bundleEntry;
             if (!menu.getCarried().isEmpty()) {
                 // Shift + Right Click again on the same kind of item tops up the carried stack by
@@ -182,7 +188,7 @@ public final class BundleScreen extends Screen {
             // of silently doing nothing, so dragging an item out of this custom UI can drop it.
             if (sourceStillValid() && InventoryOperationLock.tryAcquire(LOCK_OWNER)) {
                 try {
-                    minecraft.gameMode.handleContainerInput(menu.containerId, -999, event.button(),
+                    minecraft.gameMode.handleContainerInput(menu.containerId, -999, containerButton,
                         ContainerInput.PICKUP, minecraft.player);
                 } finally {
                     InventoryOperationLock.release(LOCK_OWNER);
@@ -193,7 +199,7 @@ public final class BundleScreen extends Screen {
         if (!menu.getCarried().isEmpty()) {
             if (sourceStillValid() && InventoryOperationLock.tryAcquire(LOCK_OWNER)) {
                 try {
-                    minecraft.gameMode.handleContainerInput(menu.containerId, playerSlot, event.button(),
+                    minecraft.gameMode.handleContainerInput(menu.containerId, playerSlot, containerButton,
                         ContainerInput.PICKUP, minecraft.player);
                 } finally {
                     InventoryOperationLock.release(LOCK_OWNER);
@@ -287,7 +293,7 @@ public final class BundleScreen extends Screen {
 
     private List<ItemStack> currentItems() {
         BundleContents contents = currentContents();
-        return contents == null ? List.of() : contents.itemCopyStream().toList();
+        return contents == null ? List.of() : contents.itemCopies().toList();
     }
 
     private void layout() {
@@ -319,7 +325,7 @@ public final class BundleScreen extends Screen {
     }
 
     private void drawSlot(GuiGraphicsExtractor graphics, int x, int y, ItemStack stack, boolean hovered) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_SPRITE, x, y, SLOT_SIZE, SLOT_SIZE);
+        graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_SPRITE, x, y, SLOT_SIZE, SLOT_SIZE);
         if (hovered) {
             graphics.fill(x, y, x + SLOT_SIZE, y + SLOT_SIZE, 0x66ffffff);
         }

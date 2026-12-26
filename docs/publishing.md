@@ -30,7 +30,7 @@ Run `./gradlew clean build` if you want a fully fresh build (clears cached/up-to
 - [ ] `src/main/resources/fabric.mod.json` fields are accurate and up to date: `version` (auto-filled), `name`, `description`, `authors`, `license`, `contact.homepage`/`contact.sources`.
   - `contact.sources` points at the project's repository: `https://github.com/jsevenheck/utils-mod`.
   - `license` is `CC0-1.0`. Confirm that this is the intended license before publishing; CurseForge asks you to declare a matching project license too.
-- [ ] `depends` in `fabric.mod.json` matches what you actually require: `fabricloader >= 0.19.3`, `minecraft ~26.2`, `java >= 25`, `fabric-api *`. Tighten `fabric-api`'s version range if you rely on APIs added in a specific release.
+- [ ] `depends` in `fabric.mod.json` matches what you actually require: `fabricloader >= 0.20.1`, `minecraft ~26.4`, `java >= 25`, `fabric-api *`. Tighten `fabric-api`'s version range if you rely on APIs added in a specific release.
 - [ ] `icon.png` (`src/main/resources/assets/compass-hud/icon.png`) looks right — this is what shows up as the project/file thumbnail.
 - [ ] No leftover debug logging or test code.
 - [ ] Bundle UI smoke-tested: Shift + Right Click opening, arbitrary extraction, Shift-extraction, insertion, remainder handling, close/reopen synchronization, pressing the inventory-sort key (`R`) while the Bundle view is open, and sorter-operation exclusion.
@@ -45,7 +45,7 @@ Run `./gradlew clean build` if you want a fully fresh build (clears cached/up-to
    - Add the icon and a couple of screenshots (an in-game shot of the compass HUD is ideal here).
 3. Upload a file: **Files → Upload a File**.
    - Upload `utils-mod-<version>.jar` (not the sources jar).
-   - **Game Versions**: select `26.2` (and the Fabric mod loader entry — CurseForge lists "Fabric" as a loader alongside the Minecraft version).
+   - **Game Versions**: select `26.4` and `26.4.1` (and the Fabric mod loader entry — CurseForge lists "Fabric" as a loader alongside the Minecraft version).
    - **Release Type**: Release / Beta / Alpha as appropriate.
    - **Relations → Required Dependency**: add **Fabric API**, since this mod depends on it (`fabric-api` in `fabric.mod.json`). Players won't get prompted to install it otherwise.
    - Changelog: what changed since the last version.
@@ -57,4 +57,4 @@ For repeated releases (e.g. from CI), CurseForge has a REST upload API and a mat
 
 ## Other platforms
 
-The same jar works on [Modrinth](https://modrinth.com/) — the upload flow is nearly identical (create project → upload file → select game version `26.2` + loader `Fabric` → add Fabric API as a dependency). Modrinth also has a first-party Gradle publish plugin (`com.modrinth.minotaur`) if you want to automate both platforms together later.
+The same jar works on [Modrinth](https://modrinth.com/) — the upload flow is nearly identical (create project → upload file → select game versions `26.4` and `26.4.1` + loader `Fabric` → add Fabric API as a dependency). Modrinth also has a first-party Gradle publish plugin (`com.modrinth.minotaur`) if you want to automate both platforms together later.

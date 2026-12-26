@@ -101,8 +101,8 @@ sorting, Bundle UI behaviour, and the maximum number of local waypoint dots show
 
 ## Requirements
 
-- Minecraft **26.2**
-- **Fabric Loader** 0.19.3 or newer
+- Minecraft **26.4** or **26.4.1**
+- **Fabric Loader** 0.20.1 or newer
 - **Fabric API**
 - A Java 25-compatible Minecraft runtime
 

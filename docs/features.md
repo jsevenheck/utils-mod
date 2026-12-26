@@ -1,6 +1,6 @@
 # Features
 
-Utils Mod is a client-only Fabric mod for Minecraft 26.2. It does not need to be installed on a
+Utils Mod is a client-only Fabric mod for Minecraft 26.4.x. It does not need to be installed on a
 server and does not send private waypoint data to servers or other players.
 
 ## Compass HUD
@@ -120,7 +120,7 @@ All settings use `config/compass-hud.json`:
 
 ## Requirements and limitations
 
-- Minecraft 26.2, Fabric Loader 0.19.3+, Fabric API, and Java 25.
+- Minecraft 26.4 or 26.4.1, Fabric Loader 0.20.1+, Fabric API, and Java 25.
 - No server installation, plugin, operator permission, teleport command, minimap, or data pack is
   required.
 - Individual servers or anti-cheat systems may reject automated inventory timing; the operation then
