@@ -22,7 +22,7 @@ public final class BundleFeature implements ModFeature {
     public void initializeClient() {
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             ScreenMouseEvents.allowMouseClick(screen).register((currentScreen, event) -> {
-                if (!event.hasShiftDown() || event.button() != 1) {
+                if (!event.hasShiftDown() || !event.isRightMouse()) {
                     return true;
                 }
                 return !tryOpen(client, currentScreen, event);

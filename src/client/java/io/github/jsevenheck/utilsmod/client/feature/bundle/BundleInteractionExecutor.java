@@ -12,6 +12,12 @@ import net.minecraft.tags.ItemTags;
 /** Tick-paced executor for validated operations against the real player InventoryMenu. */
 final class BundleInteractionExecutor {
 
+    /**
+     * How long to wait for the menu to reach the expected state. Server responses to earlier clicks
+     * can briefly roll the predicted menu back to an older state before it catches up again.
+     */
+    private static final int MAX_SYNC_WAIT_TICKS = 40;
+
     private final BundleScreen screen;
     private final AbstractContainerMenu menu;
     private final Inventory playerInventory;
@@ -19,6 +25,7 @@ final class BundleInteractionExecutor {
     private final BundleInteractionPlanner.Plan plan;
 
     private int stepIndex;
+    private int syncWaitTicks;
     private boolean aborted;
     private boolean finished;
     private boolean settling;
@@ -59,10 +66,9 @@ final class BundleInteractionExecutor {
             if (!(plan.steps().get(plan.steps().size() - 1) instanceof BundleInteractionPlanner.BundleClickStep last)
                 || !matchesAfter(last)
                 || (plan.cursorMustBeEmpty() && !menu.getCarried().isEmpty())) {
-                aborted = true;
-            } else {
-                finished = true;
+                return waitForSync();
             }
+            finished = true;
             return true;
         }
 
@@ -71,8 +77,7 @@ final class BundleInteractionExecutor {
             ItemStack actual = menu.getSlot(selection.bundleSlotIndex()).getItem();
             if (!BundleInteractionPlanner.same(actual, selection.expectedBefore())
                 || !BundleInteractionPlanner.same(menu.getCarried(), selection.expectedCursor())) {
-                aborted = true;
-                return true;
+                return waitForSync();
             }
             if (minecraft.getConnection() == null) {
                 aborted = true;
@@ -82,8 +87,7 @@ final class BundleInteractionExecutor {
             minecraft.getConnection().send(new ServerboundSelectBundleItemPacket(selection.bundleSlotIndex(), selection.selectedIndex()));
         } else if (step instanceof BundleInteractionPlanner.BundleClickStep click) {
             if (!matches(click)) {
-                aborted = true;
-                return true;
+                return waitForSync();
             }
             minecraft.gameMode.handleContainerInput(
                 menu.containerId,
@@ -95,7 +99,14 @@ final class BundleInteractionExecutor {
         }
 
         stepIndex++;
+        syncWaitTicks = 0;
         return false;
+    }
+
+    /** Sends nothing this tick; aborts (returning {@code true}) once the wait limit is exceeded. */
+    private boolean waitForSync() {
+        aborted = ++syncWaitTicks > MAX_SYNC_WAIT_TICKS;
+        return aborted;
     }
 
     void cancel() {

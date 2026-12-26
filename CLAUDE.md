@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Single Gradle (Fabric Loom) project, mod id **`compass-hud`**: a client-side utility mod for
-Minecraft 26.2. It bundles multiple independent features behind one mod jar/id — currently a compass
+Minecraft 26.4.x. It bundles multiple independent features behind one mod jar/id — currently a compass
 HUD strip, inventory sorting, and an improved Bundle UI — organized as self-contained `feature` packages under one
 shared entrypoint.
 
@@ -29,8 +29,8 @@ CI (`.github/workflows/build.yml`) runs `./gradlew build` on Ubuntu 24.04 with J
 ## Tech Stack
 
 - Java 25 (`options.release = 25`; source/target 25)
-- Minecraft 26.2 · Fabric Loader 0.19.3 · Fabric API `0.156.0+26.2`
-- Fabric Loom `1.17-SNAPSHOT` (Gradle plugin `net.fabricmc.fabric-loom`)
+- Minecraft 26.4.1 (jar also supports 26.4) · Fabric Loader 0.20.1 · Fabric API `0.170.1+26.4.1`
+- Fabric Loom `1.20-SNAPSHOT` (Gradle plugin `net.fabricmc.fabric-loom`)
 - Split source sets (`splitEnvironmentSourceSets()`): `src/main` + `src/client`
 - Mixins (SpongePowered) with a client config — the Bundle opening hit-test uses one accessor mixin because the vanilla GUI origin is protected; otherwise prefer Fabric API events first
 - SLF4J for logging; JUnit 5 (`junit-bom`/`junit-jupiter`/`junit-platform-launcher`) for `src/test`; Gson (bundled with the game) for config persistence — no new runtime dependencies were added for any of this

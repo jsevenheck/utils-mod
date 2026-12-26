@@ -9,9 +9,9 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.WaypointStyle;
 import net.minecraft.client.resources.WaypointStyleManager;
 import net.minecraft.client.waypoints.ClientWaypointManager;
@@ -78,13 +78,14 @@ public final class CompassHudRenderer implements HudElement {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		Minecraft minecraft = Minecraft.getInstance();
 		LocalPlayer player = minecraft.player;
 		if (!ModConfig.get().compassHudEnabled || player == null || minecraft.level == null) {
 			return;
 		}
 
+		DeltaTracker deltaTracker = graphics.deltaTracker();
 		float partialTick = deltaTracker.getGameTimeDeltaPartialTick(false);
 		float bearing = calculateBearing(player.getViewYRot(partialTick));
 
@@ -287,7 +288,7 @@ public final class CompassHudRenderer implements HudElement {
 
 		int dotCenterX = centerX + Math.round((float) relativeAngle * PIXELS_PER_DEGREE);
 		int dotLeft = dotCenterX - WAYPOINT_DOT_SIZE / 2;
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, dotLeft, WAYPOINT_ROW_Y, WAYPOINT_DOT_SIZE, WAYPOINT_DOT_SIZE, color);
+		graphics.blitSprite(GuiPipeline.TEXTURED, sprite, dotLeft, WAYPOINT_ROW_Y, WAYPOINT_DOT_SIZE, WAYPOINT_DOT_SIZE, color);
 
 		TrackedWaypoint.PitchDirection pitchDirection = waypoint.pitchDirectionToCamera(level, gameRenderer, partialTick);
 		if (pitchDirection != TrackedWaypoint.PitchDirection.NONE) {
@@ -295,7 +296,7 @@ public final class CompassHudRenderer implements HudElement {
 			Identifier arrowSprite = pointsDown ? WAYPOINT_ARROW_DOWN : WAYPOINT_ARROW_UP;
 			int arrowOffset = pointsDown ? WAYPOINT_ARROW_Y_OFFSET : -WAYPOINT_ARROW_Y_OFFSET;
 			int arrowY = WAYPOINT_ROW_Y + WAYPOINT_DOT_SIZE / 2 + arrowOffset - WAYPOINT_ARROW_HEIGHT / 2;
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, arrowSprite, dotLeft + WAYPOINT_ARROW_X_OFFSET, arrowY, WAYPOINT_ARROW_WIDTH, WAYPOINT_ARROW_HEIGHT);
+			graphics.blitSprite(GuiPipeline.TEXTURED, arrowSprite, dotLeft + WAYPOINT_ARROW_X_OFFSET, arrowY, WAYPOINT_ARROW_WIDTH, WAYPOINT_ARROW_HEIGHT);
 		}
 	}
 }

@@ -32,11 +32,11 @@ final class BundleInteractionPlanner {
             return null;
         }
 
-        BundleContents.Mutable selectedMutable = new BundleContents.Mutable(initialContents);
+        BundleContents.Mutable selectedMutable = initialContents.asMutable();
         selectedMutable.toggleSelectedItem(selectedIndex);
         ItemStack selectedBundle = withContents(initialBundle, selectedMutable.toImmutable());
 
-        BundleContents.Mutable removedMutable = new BundleContents.Mutable(selectedMutable.toImmutable());
+        BundleContents.Mutable removedMutable = selectedMutable.toImmutable().asMutable();
         ItemStack removed = removedMutable.removeOne();
         if (removed == null || removed.isEmpty()) {
             return null;
@@ -104,7 +104,7 @@ final class BundleInteractionPlanner {
         }
 
         if (!cursor.isEmpty()) {
-            BundleContents.Mutable returnMutable = new BundleContents.Mutable(bundle.getOrDefault(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY));
+            BundleContents.Mutable returnMutable = bundle.getOrDefault(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY).asMutable();
             ItemStack cursorAfter = cursor.copy();
             returnMutable.tryInsert(cursorAfter);
             ItemStack bundleAfterReturn = withContents(bundle, returnMutable.toImmutable());
@@ -170,7 +170,7 @@ final class BundleInteractionPlanner {
             single
         ));
 
-        BundleContents.Mutable reinsertMutable = new BundleContents.Mutable(removedMutable.toImmutable());
+        BundleContents.Mutable reinsertMutable = removedMutable.toImmutable().asMutable();
         ItemStack remainderToInsert = remainder.copy();
         reinsertMutable.tryInsert(remainderToInsert);
         if (!remainderToInsert.isEmpty()) {
@@ -230,7 +230,7 @@ final class BundleInteractionPlanner {
         if (initialContents == null || selectedIndex < 0 || selectedIndex >= initialContents.size()) {
             return null;
         }
-        if (!ItemStack.isSameItemSameComponents(initialContents.itemCopyStream().toList().get(selectedIndex), carried)) {
+        if (!ItemStack.isSameItemSameComponents(initialContents.itemCopies().toList().get(selectedIndex), carried)) {
             return null;
         }
 
@@ -249,12 +249,12 @@ final class BundleInteractionPlanner {
         ItemStack carriedCopy = carried.copy();
         steps.add(click(parkSlot, initialBundle, carriedCopy, ItemStack.EMPTY, initialBundle, ItemStack.EMPTY, carriedCopy));
 
-        BundleContents.Mutable selectedMutable = new BundleContents.Mutable(initialContents);
+        BundleContents.Mutable selectedMutable = initialContents.asMutable();
         selectedMutable.toggleSelectedItem(selectedIndex);
         ItemStack selectedBundle = withContents(initialBundle, selectedMutable.toImmutable());
         steps.add(new BundleSelectionStep(bundleSlotIndex, selectedIndex, initialBundle, selectedBundle, ItemStack.EMPTY));
 
-        BundleContents.Mutable removedMutable = new BundleContents.Mutable(selectedMutable.toImmutable());
+        BundleContents.Mutable removedMutable = selectedMutable.toImmutable().asMutable();
         ItemStack removed = removedMutable.removeOne();
         if (removed == null || removed.isEmpty() || !ItemStack.isSameItemSameComponents(removed, carried)) {
             return null;
@@ -290,7 +290,7 @@ final class BundleInteractionPlanner {
 
         ItemStack bundleAfterReinsert = bundleAfterRemoval;
         if (!remainder.isEmpty()) {
-            BundleContents.Mutable reinsertMutable = new BundleContents.Mutable(removedMutable.toImmutable());
+            BundleContents.Mutable reinsertMutable = removedMutable.toImmutable().asMutable();
             ItemStack remainderToInsert = remainder.copy();
             reinsertMutable.tryInsert(remainderToInsert);
             if (!remainderToInsert.isEmpty()) {
@@ -356,8 +356,9 @@ final class BundleInteractionPlanner {
         ItemStack cursor = source.copy();
         source = ItemStack.EMPTY;
 
-        BundleContents.Mutable mutable = new BundleContents.Mutable(bundle.getOrDefault(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY));
+        BundleContents.Mutable mutable = bundle.getOrDefault(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY).asMutable();
         ItemStack bundleBeforeInsert = bundle.copy();
+        ItemStack cursorBeforeInsert = cursor.copy();
         mutable.tryInsert(cursor);
         bundle = withContents(bundle, mutable.toImmutable());
         steps.add(new BundleClickStep(
@@ -365,7 +366,7 @@ final class BundleInteractionPlanner {
             0,
             ContainerInput.PICKUP,
             bundleBeforeInsert,
-            source,
+            cursorBeforeInsert,
             bundleBeforeInsert,
             bundle,
             cursor,
