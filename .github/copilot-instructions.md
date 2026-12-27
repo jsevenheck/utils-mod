@@ -1,1 +1,1 @@
-Please follow the instructions in CLAUDE.md
+Please follow the instructions in AGENTS.md
