@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "trail": {
+      "command": "npx",
+      "args": ["-y", "@trailhq/trail-code@0.32.0", "mcp"]
+    }
+  }
+}

@@ -14,11 +14,9 @@
       "Bash(./gradlew dependencies*)",
       "Bash(./gradlew --stop*)",
       "Bash(./gradlew --version*)",
-
       "Bash(git status)",
       "Bash(git diff*)",
       "Bash(git log*)",
-
       "Edit(**/*.java)",
       "Edit(**/*.json)",
       "Edit(**/*.mcmeta)",
@@ -33,7 +31,6 @@
       "Edit(**/settings.gradle)",
       "Edit(**/settings.gradle.kts)",
       "Edit(**/*.sh)",
-
       "Write(**/*.java)",
       "Write(**/*.json)",
       "Write(**/*.mcmeta)",
@@ -43,22 +40,17 @@
       "Write(**/.github/**)",
       "Write(**/.gitignore)",
       "Write(**/*.sh)",
-
       "Read(**/*)"
     ],
     "deny": [
-     
       "Bash(git merge*)",
       "Bash(git rebase*)",
       "Bash(git reset*)",
-
       "Edit(**/.env*)",
       "Write(**/.env*)",
       "Read(**/.env*)",
-
       "Edit(**/.claude/settings.json)",
       "Write(**/.claude/settings.json)",
-
       "Write(**/fabric.mod.json)",
       "Write(**/build.gradle)",
       "Write(**/build.gradle.kts)",
@@ -66,10 +58,22 @@
       "Write(**/settings.gradle.kts)",
       "Write(**/gradle.properties)",
       "Write(**/gradle/wrapper/**)",
-
       "Bash(rm -rf*)",
       "Bash(sudo*)",
       "Bash(su*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.trail/hook.cjs\" session-start || exit 0",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

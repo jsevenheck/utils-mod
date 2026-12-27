@@ -42,3 +42,6 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+# legacy graft cache; never commit generated graphs
+/graft/
