@@ -22,6 +22,7 @@
   "compass-hud.waypoint.visible": "visible",
   "compass-hud.waypoint.hidden": "hidden",
   "compass-hud.waypoint.setting.hud": "Compass HUD: %s",
+  "compass-hud.waypoint.setting.simple": "Simple compass: %s",
   "compass-hud.waypoint.setting.local": "Local waypoints: %s",
   "compass-hud.waypoint.setting.vanilla": "Vanilla waypoints: %s",
   "compass-hud.waypoint.enabled": "on",

@@ -182,6 +182,11 @@ final class LocalWaypointService {
         config.save();
     }
 
+    void setSimpleModeEnabled(boolean enabled) {
+        config.compassSimpleModeEnabled = enabled;
+        config.save();
+    }
+
     void setLocalMarkersEnabled(boolean enabled) {
         config.localWaypointMarkersEnabled = enabled;
         config.save();

@@ -14,6 +14,9 @@ A clean compass strip appears at the top-centre of the screen and scrolls smooth
 shows cardinal and intercardinal directions, degree markings, heading ticks, and vanilla
 server-provided locator dots for nearby players or tracked waypoints.
 
+For a cleaner look, `/compasshud setting simple on` switches to a smaller strip with only the direction
+letters, without degree numbers and ticks.
+
 ### Private local waypoints
 
 Create named places such as a base, portal, farm, or mining entrance and see them as green markers on
@@ -41,6 +44,7 @@ Commands:
 /compasshud waypoint rename <old-name> <new-name>
 
 /compasshud setting hud <on|off>
+/compasshud setting simple <on|off>
 /compasshud setting local <on|off>
 /compasshud setting vanilla <on|off>
 ```
@@ -96,7 +100,7 @@ Settings and local waypoint data are stored in:
 config/compass-hud.json
 ```
 
-The file includes toggles for the compass HUD, vanilla locator dots, local waypoints, inventory
+The file includes toggles for the compass HUD, its simple mode, vanilla locator dots, local waypoints, inventory
 sorting, Bundle UI behaviour, and the maximum number of local waypoint dots shown at once.
 
 ## Requirements
