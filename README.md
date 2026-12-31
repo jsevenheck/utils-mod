@@ -12,6 +12,9 @@ The compass HUD is a compact, horizontally scrolling strip at the top-centre of 
 heading ticks, cardinal/intercardinal directions, degree labels, and vanilla/server-provided locator
 dots for nearby players or other tracked waypoints.
 
+Prefer less detail? `/compasshud setting simple on` switches to a compass half as wide that shows only
+the direction letters, without ticks and degree numbers. `off` restores the detailed view (default).
+
 It also supports named, **local-only** waypoints. Waypoints are saved separately for each multiplayer
 server and each singleplayer save, and they only appear while you are in their saved dimension. They
 are never sent to a server or shared with other players.
@@ -26,10 +29,11 @@ Use the following local commands in a world:
 /compasshud waypoint remove <name>
 /compasshud waypoint show <name>
 /compasshud waypoint hide <name>
-/compasshud waypoint color <name> <RRGGBB>
+/compasshud waypoint color <name> <RRGGBB|preset>
 /compasshud waypoint rename <old-name> <new-name>
 
 /compasshud setting hud <on|off>
+/compasshud setting simple <on|off>
 /compasshud setting local <on|off>
 /compasshud setting vanilla <on|off>
 ```
@@ -80,6 +84,7 @@ A config file is created at `config/compass-hud.json` on first run.
 | Key | Default | Meaning |
 | --- | --- | --- |
 | `compassHudEnabled` | `true` | Show the entire compass HUD. |
+| `compassSimpleModeEnabled` | `false` | Use the smaller compass with direction letters only. |
 | `compassVanillaWaypointMarkersEnabled` | `true` | Show server-provided locator dots. |
 | `localWaypointMarkersEnabled` | `true` | Show local waypoint dots without deleting them. |
 | `maxVisibleLocalWaypointMarkers` | `8` | Nearest local markers considered by the compass (`1`–`32`). |
@@ -104,6 +109,7 @@ plugin, or command permission is required.
 - [CurseForge project description](docs/CURSEFORGE_DESCRIPTION.md) — ready-to-copy public project text.
 - [Local development (VS Code)](docs/local-development.md)
 - [Publishing](docs/publishing.md)
+- [Changelog](CHANGELOG.md)
 
 ## Architecture
 

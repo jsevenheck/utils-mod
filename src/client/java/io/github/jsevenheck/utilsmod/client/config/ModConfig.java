@@ -50,6 +50,9 @@ public final class ModConfig {
     /** Master switch for the entire compass HUD strip. */
     public boolean compassHudEnabled = true;
 
+    /** Shrinks the compass to a strip with direction letters only, without ticks and degree numbers. */
+    public boolean compassSimpleModeEnabled = false;
+
     /** Shows server-provided/vanilla locator dots in the compass HUD. */
     public boolean compassVanillaWaypointMarkersEnabled = true;
 

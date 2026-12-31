@@ -9,6 +9,14 @@ The HUD is a compact compass strip at the top of the screen. It follows the play
 look direction and displays cardinal directions, degree markings, heading ticks, and waypoint markers.
 Vanilla locator markers and private local waypoint markers can be controlled independently.
 
+Two display modes are available, switched with `/compasshud setting simple <on|off>` and remembered
+across restarts:
+
+- **Detailed** (default): 270×13 GUI pixels with direction letters, heading ticks, and degree numbers.
+- **Simple**: 135×11 GUI pixels with only the eight direction letters (`N`, `NE`, `E`, …).
+
+Both modes cover the same 90° field, keep the `▲` heading marker, and show the same waypoint markers.
+
 The HUD is disabled outside a loaded world. Server-provided locator markers only appear when the
 server actually provides them; a solo singleplayer world has no other player marker to display.
 
@@ -39,6 +47,7 @@ Commands:
 /compasshud waypoint rename <old-name> <new-name>
 
 /compasshud setting hud <on|off>
+/compasshud setting simple <on|off>
 /compasshud setting local <on|off>
 /compasshud setting vanilla <on|off>
 ```
@@ -110,6 +119,7 @@ All settings use `config/compass-hud.json`:
 | Key | Default | Purpose |
 | --- | --- | --- |
 | `compassHudEnabled` | `true` | Show the compass HUD. |
+| `compassSimpleModeEnabled` | `false` | Use the smaller compass with direction letters only. |
 | `compassVanillaWaypointMarkersEnabled` | `true` | Show server-provided locator markers. |
 | `localWaypointMarkersEnabled` | `true` | Show local waypoint markers. |
 | `maxVisibleLocalWaypointMarkers` | `8` | Maximum nearest local markers considered (`1`–`32`). |

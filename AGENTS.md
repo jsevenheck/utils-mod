@@ -58,6 +58,12 @@ src/
       InventorySortPlanner.java       <- List<SortSlot> -> sorted/consolidated target List<SortSlot>
       ClickOperation.java             <- record describing one planned container click + its pre-conditions
       InventoryClickPlanner.java      <- (current, target) -> List<ClickOperation> (consolidate + permute)
+  main/java/io/github/jsevenheck/utilsmod/feature/compass/
+                                   <- pure, Minecraft-independent compass logic
+      CompassLayout.java             <- record: strip size/scale for the detailed and simple display modes
+      LocalWaypointRules.java        <- waypoint name/colour validation, bearing and marker selection
+      WaypointMarker.java            <- one persisted local waypoint
+      WaypointProfile.java           <- waypoints of one server or singleplayer save
   main/resources/
     fabric.mod.json               <- mod metadata, entrypoints, mixins, dependencies
     assets/compass-hud/icon.png
@@ -70,6 +76,9 @@ src/
     feature/compass/
       CompassHudFeature.java        <- registers the HUD element
       CompassHudRenderer.java       <- HudElement implementation; all compass rendering logic
+      CompassWaypointCommands.java  <- /compasshud waypoint and setting commands
+      LocalWaypointService.java     <- waypoint mutations and compass setting toggles
+      WaypointProfileResolver.java  <- hashed profile key for the current server/save
     feature/inventorysort/
       InventorySortFeature.java     <- registers the keybind, drives the controller every client tick
       InventorySortController.java  <- package-private orchestration: resolve -> plan -> hand off to the executor
@@ -91,6 +100,7 @@ src/
       InventorySortPlannerTest.java   <- unit tests for the sort planner
       InventoryClickPlannerTest.java  <- unit tests for the click planner, with a from-scratch click simulator
     feature/InventoryOperationLockTest.java <- shared sort/Bundle-operation exclusion tests
+    feature/compass/                         <- layout, waypoint rule and waypoint profile tests
 ```
 
 The `io.github.jsevenheck.utilsmod` package (both source sets) is the only base package in this project. Everything feature-specific goes under a `feature/<name>/` subpackage of it (with the pure/testable half in `src/main` and the Minecraft-facing half in `src/client`); there's no other place to route new code.
@@ -133,6 +143,7 @@ checklists live in the documentation instead of this instruction file:
 - `docs/local-development.md` — manual development and smoke tests.
 - `docs/CURSEFORGE_DESCRIPTION.md` — public project description.
 - `docs/publishing.md` — release checklist and publishing workflow.
+- `CHANGELOG.md` — user-facing changes per version.
 
 Keep this file focused on project architecture and implementation constraints. When changing a feature,
 update the relevant documentation as part of the same change. The source layout and feature ownership

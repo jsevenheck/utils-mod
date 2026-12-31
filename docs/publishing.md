@@ -8,7 +8,7 @@ Edit `gradle.properties`:
 mod_version=1.0.0
 ```
 
-`build.gradle`'s `processResources` block expands `${version}` into `fabric.mod.json` at build time, and Loom names the output jar `utils-mod-<version>.jar` (the `base { archivesName = "utils-mod" }` in `build.gradle`, independent of the `compass-hud` mod id) — so this one line controls both the mod's reported version and the jar filename. Bump it before every release (e.g. `1.0.1`, `1.1.0` — [semantic versioning](https://semver.org/) is the usual convention).
+`build.gradle`'s `processResources` block expands `${version}` into `fabric.mod.json` at build time, and Loom names the output jar `utils-mod-<version>.jar` (the `base { archivesName = "utils-mod" }` in `build.gradle`, independent of the `compass-hud` mod id) — so this one line controls both the mod's reported version and the jar filename. Bump it before every release (e.g. `1.0.1`, `1.1.0` — [semantic versioning](https://semver.org/) is the usual convention). Then give the matching section in [`CHANGELOG.md`](../CHANGELOG.md) its release date.
 
 ## 2. Build
 
@@ -34,7 +34,8 @@ Run `./gradlew clean build` if you want a fully fresh build (clears cached/up-to
 - [ ] `icon.png` (`src/main/resources/assets/compass-hud/icon.png`) looks right — this is what shows up as the project/file thumbnail.
 - [ ] No leftover debug logging or test code.
 - [ ] Bundle UI smoke-tested: Shift + Right Click opening, arbitrary extraction, Shift-extraction, insertion, remainder handling, close/reopen synchronization, pressing the inventory-sort key (`R`) while the Bundle view is open, and sorter-operation exclusion.
-- [ ] Compass/local-waypoint smoke-tested: add/list/rename/hide/show/remove commands, persistence after reconnect, dimension filtering, per-world/per-server separation, and HUD visibility toggles.
+- [ ] Compass/local-waypoint smoke-tested: add/list/rename/hide/show/remove commands, persistence after reconnect, dimension filtering, per-world/per-server separation, HUD visibility toggles, and switching between detailed and simple compass mode.
+- [ ] `CHANGELOG.md` has an entry for this version.
 - [ ] README, `docs/features.md`, `docs/local-development.md`, and `docs/CURSEFORGE_DESCRIPTION.md` describe the current feature set and its limitations.
 
 ## 4. Publishing to CurseForge
@@ -48,7 +49,7 @@ Run `./gradlew clean build` if you want a fully fresh build (clears cached/up-to
    - **Game Versions**: select `26.4` and `26.4.1` (and the Fabric mod loader entry — CurseForge lists "Fabric" as a loader alongside the Minecraft version).
    - **Release Type**: Release / Beta / Alpha as appropriate.
    - **Relations → Required Dependency**: add **Fabric API**, since this mod depends on it (`fabric-api` in `fabric.mod.json`). Players won't get prompted to install it otherwise.
-   - Changelog: what changed since the last version.
+   - Changelog: paste this version's section from [`CHANGELOG.md`](../CHANGELOG.md).
 4. Publish. CurseForge review/indexing is usually near-instant for updates to an existing project; new projects can take longer for the initial review.
 
 ### Optional: automating uploads

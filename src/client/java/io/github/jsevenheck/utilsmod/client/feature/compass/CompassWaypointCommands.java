@@ -87,6 +87,9 @@ final class CompassWaypointCommands {
             settings.then(ClientCommands.literal("hud")
                 .then(ClientCommands.literal("on").executes(context -> setHud(service, true)))
                 .then(ClientCommands.literal("off").executes(context -> setHud(service, false))));
+            settings.then(ClientCommands.literal("simple")
+                .then(ClientCommands.literal("on").executes(context -> setSimpleMode(service, true)))
+                .then(ClientCommands.literal("off").executes(context -> setSimpleMode(service, false))));
             settings.then(ClientCommands.literal("local")
                 .then(ClientCommands.literal("on").executes(context -> setLocalMarkers(service, true)))
                 .then(ClientCommands.literal("off").executes(context -> setLocalMarkers(service, false))));
@@ -171,6 +174,12 @@ final class CompassWaypointCommands {
     private static int setHud(LocalWaypointService service, boolean enabled) {
         service.setHudEnabled(enabled);
         feedback(Component.translatable("compass-hud.waypoint.setting.hud", settingState(enabled)));
+        return 1;
+    }
+
+    private static int setSimpleMode(LocalWaypointService service, boolean enabled) {
+        service.setSimpleModeEnabled(enabled);
+        feedback(Component.translatable("compass-hud.waypoint.setting.simple", settingState(enabled)));
         return 1;
     }
 

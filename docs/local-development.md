@@ -79,6 +79,7 @@ When testing changes to `CompassHudRenderer`, verify:
 - Local waypoints: run `/compasshud waypoint add Base` or `/compasshud waypoint addcolor red Base`, turn until the outlined map-pin is centred at the correct bearing, then reconnect and confirm it persists. Test `/list`, `/hide`, `/show`, `/color Base FF8800`, `/color Base red`, `/rename`, and `/remove`. Confirm autocomplete offers all ten named colours with coloured tooltips.
 - Local waypoint isolation: create a marker in one singleplayer save and confirm it does not appear in another save; repeat with two multiplayer servers where possible.
 - Dimension filtering: add an Overworld marker, enter the Nether, and confirm the marker is not projected there. Return to the Overworld and confirm it appears again.
+- Simple mode: run `/compasshud setting simple on`; confirm the strip shrinks, ticks and degree numbers disappear, letters and markers still align with the `▲`, and the choice survives a restart. `off` restores the detailed strip.
 - Visibility settings: test `/compasshud setting hud|local|vanilla on|off`; confirm every setting hides only its intended HUD elements and retains marker data.
 
 ## Manual test checklist for the Bundle UI
