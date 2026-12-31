@@ -23,6 +23,16 @@ public record CompassLayout(int width, int barHeight, float pixelsPerDegree, int
         return simple ? SIMPLE : DETAILED;
     }
 
+    /** First pixel column of the strip when centred on {@code centerX}. */
+    public int leftX(int centerX) {
+        return centerX - width / 2;
+    }
+
+    /** Pixel column just past the strip, so that odd widths keep their full size. */
+    public int rightX(int centerX) {
+        return leftX(centerX) + width;
+    }
+
     public float visibleHalfRangeDegrees() {
         return width / 2.0f / pixelsPerDegree;
     }

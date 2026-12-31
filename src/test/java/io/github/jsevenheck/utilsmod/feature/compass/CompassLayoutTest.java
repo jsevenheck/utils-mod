@@ -30,6 +30,15 @@ class CompassLayoutTest {
     }
 
     @Test
+    void stripKeepsItsFullWidthAroundTheCentreColumn() {
+        for (CompassLayout layout : new CompassLayout[] {CompassLayout.DETAILED, CompassLayout.SIMPLE}) {
+            assertEquals(layout.width(), layout.rightX(200) - layout.leftX(200));
+        }
+        assertEquals(133, CompassLayout.SIMPLE.leftX(200));
+        assertEquals(268, CompassLayout.SIMPLE.rightX(200));
+    }
+
+    @Test
     void scalesRelativeAnglesToPixels() {
         assertEquals(-90, CompassLayout.DETAILED.offsetX(-30.0f));
         assertEquals(-45, CompassLayout.SIMPLE.offsetX(-30.0f));

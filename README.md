@@ -29,7 +29,7 @@ Use the following local commands in a world:
 /compasshud waypoint remove <name>
 /compasshud waypoint show <name>
 /compasshud waypoint hide <name>
-/compasshud waypoint color <name> <RRGGBB>
+/compasshud waypoint color <name> <RRGGBB|preset>
 /compasshud waypoint rename <old-name> <new-name>
 
 /compasshud setting hud <on|off>
@@ -109,6 +109,7 @@ plugin, or command permission is required.
 - [CurseForge project description](docs/CURSEFORGE_DESCRIPTION.md) — ready-to-copy public project text.
 - [Local development (VS Code)](docs/local-development.md)
 - [Publishing](docs/publishing.md)
+- [Changelog](CHANGELOG.md)
 
 ## Architecture
 

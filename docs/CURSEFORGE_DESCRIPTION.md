@@ -40,7 +40,7 @@ Commands:
 /compasshud waypoint remove <name>
 /compasshud waypoint show <name>
 /compasshud waypoint hide <name>
-/compasshud waypoint color <name> <RRGGBB>
+/compasshud waypoint color <name> <RRGGBB|preset>
 /compasshud waypoint rename <old-name> <new-name>
 
 /compasshud setting hud <on|off>

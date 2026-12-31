@@ -89,8 +89,8 @@ public final class CompassHudRenderer implements HudElement {
 		CompassLayout layout = CompassLayout.forMode(config.compassSimpleModeEnabled);
 		Font font = minecraft.font;
 		int centerX = graphics.guiWidth() / 2;
-		int left = centerX - layout.width() / 2;
-		int right = centerX + layout.width() / 2;
+		int left = layout.leftX(centerX);
+		int right = layout.rightX(centerX);
 
 		graphics.fill(left, HUD_Y, right, HUD_Y + layout.barHeight(), BACKGROUND_COLOR);
 
@@ -225,8 +225,8 @@ public final class CompassHudRenderer implements HudElement {
 		PartialTickSupplier partialTick = entity -> deltaTracker.getGameTimeDeltaPartialTick(!tickRateManager.isEntityFrozen(entity));
 		WaypointStyleManager waypointStyles = minecraft.gui.hud.getWaypointStyles();
 
-		int left = centerX - layout.width() / 2;
-		int right = centerX + layout.width() / 2;
+		int left = layout.leftX(centerX);
+		int right = layout.rightX(centerX);
 		int rowY = centeredRowY(layout, WAYPOINT_DOT_SIZE);
 		int top = rowY - WAYPOINT_ARROW_Y_OFFSET - WAYPOINT_ARROW_HEIGHT;
 		int bottom = rowY + WAYPOINT_DOT_SIZE + WAYPOINT_ARROW_Y_OFFSET + WAYPOINT_ARROW_HEIGHT;
@@ -239,8 +239,8 @@ public final class CompassHudRenderer implements HudElement {
 
 	private void renderLocalWaypoints(GuiGraphicsExtractor graphics, Minecraft minecraft, LocalPlayer player,
 			CompassLayout layout, int centerX, float bearing) {
-		int left = centerX - layout.width() / 2;
-		int right = centerX + layout.width() / 2;
+		int left = layout.leftX(centerX);
+		int right = layout.rightX(centerX);
 		graphics.enableScissor(left, HUD_Y, right, HUD_Y + layout.barHeight());
 		int rowY = centeredRowY(layout, LOCAL_WAYPOINT_PIN_SIZE);
 		for (WaypointMarker marker : localWaypoints.visibleMarkers(minecraft, player)) {
